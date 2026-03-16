@@ -3,8 +3,6 @@ Use the ``RegressionModel`` class to fit a model using statsmodels'
 OLS capability and then do subsequent prediction.
 
 """
-from __future__ import print_function
-
 import logging
 
 import numpy as np

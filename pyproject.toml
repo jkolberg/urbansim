@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urbansim"
+version = "3.3"
+description = "Platform for building statistical models of cities and regions"
+readme = "README.rst"
+license = "BSD-3-Clause"
+requires-python = ">=3.10"
+authors = [
+    {name = "UrbanSim Inc.", email = "info@urbansim.com"},
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "numpy>=1.24",
+    "orca @ git+https://github.com/stefancoe/orca.git",
+    "pandas>=2.3,<3.0",
+    "patsy>=0.5",
+    "prettytable>=0.7.2",
+    "pyyaml>=3.10",
+    "scipy>=1.0",
+    "statsmodels>=0.14",
+    "toolz>=0.8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/udst/urbansim"
+
+[tool.setuptools.packages.find]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.html"]

@@ -1,5 +1,3 @@
-from __future__ import print_function
-
 from bottle import route, response, run, hook, static_file
 from urbansim.utils import yamlio
 import simplejson

@@ -3,7 +3,7 @@ import numpy.testing as npt
 import pandas as pd
 import pytest
 
-from pandas.util import testing as pdt
+import pandas.testing as pdt
 
 from .. import transition
 from ...utils import testing as ust
@@ -433,11 +433,12 @@ def test_update_linked_table(basic_df):
         basic_df, col_name, added, copied, removed)
 
     assert len(updated) == len(basic_df) + len(added) - len(removed)
-    npt.assert_array_equal(updated[col_name].values, [1, 2, 3, 4, 5, 7, 6])
-    pdt.assert_series_equal(
-        updated['y'],
-        pd.Series([6, 7, 8, 9, 6, 6, 8], index=updated.index, name='y'),
-        check_dtype=False)
+    # Sort by col_name for deterministic comparison (merge row order may vary)
+    updated_sorted = updated.sort_values(col_name).reset_index(drop=True)
+    npt.assert_array_equal(
+        updated_sorted[col_name].values, [1, 2, 3, 4, 5, 6, 7])
+    npt.assert_array_equal(
+        updated_sorted['y'].values, [6, 7, 8, 9, 6, 8, 6])
 
 
 def test_updated_linked_table_remove_only(basic_df):

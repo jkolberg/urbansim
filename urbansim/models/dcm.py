@@ -3,8 +3,6 @@ Use the ``MNLDiscreteChoiceModel`` class to train a choice module using
 multinomial logit and make subsequent choice predictions.
 
 """
-from __future__ import print_function, division
-
 import abc
 import logging
 
@@ -589,7 +587,7 @@ class MNLDiscreteChoiceModel(DiscreteChoiceModel):
                 normalize(probs) * len(choosers)
                 ).reset_index(level=0, drop=True)
         elif self.probability_mode == 'full_product':
-            return probs.groupby(level=0).apply(normalize)\
+            return probs.groupby(level=0, group_keys=False).apply(normalize)\
                 .groupby(level=1).sum()
         else:
             raise ValueError(

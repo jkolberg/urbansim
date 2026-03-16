@@ -2,31 +2,11 @@
 Utilities for doing IO to YAML files.
 
 """
-try:
-    from itertools import izip as zip
-except ImportError:
-    pass
 import os
-import sys
-import numpy as np
 
+import numpy as np
 import yaml
 from collections import OrderedDict
-
-
-if sys.version_info[0] < 3:
-
-    def __represent_long(dumper, data):
-        """
-        Strips away extraneous long format text. Only applicable
-        for py27.
-
-        e.g. !!python/long '14' will be formatted as 14
-
-        """
-        return dumper.represent_int(data)
-
-    yaml.add_representer(long, __represent_long)
 
 
 def series_to_yaml_safe(series, ordered=False):
@@ -45,9 +25,7 @@ def series_to_yaml_safe(series, ordered=False):
     safe : dict or OrderedDict
 
     """
-    # index = series.index.to_native_types(quoting=True)
-    # Hanyi, to_native_types() is deprecated.
-    index = series.index.astype(str)
+    index = series.index.tolist()
     values = series.values.tolist()
 
     if ordered:
@@ -75,10 +53,10 @@ def frame_to_yaml_safe(frame, ordered=False):
     """
     if ordered:
         return OrderedDict(tuple((col, series_to_yaml_safe(series, True))
-                                 for col, series in frame.iteritems()))
+                                 for col, series in frame.items()))
     else:
         return {col: series_to_yaml_safe(series)
-                for col, series in frame.iteritems()}
+                for col, series in frame.items()}
 
 
 def to_scalar_safe(obj):

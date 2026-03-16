@@ -3,8 +3,6 @@ Test data and results for this are generated
 by the R script at data/mnl_tests.R.
 
 """
-from __future__ import division
-
 import os.path
 
 import numpy as np
@@ -140,6 +138,10 @@ def test_mnl_simulate(dm, fit_coeffs, num_alts, test_data, choosers_dm):
     npt.assert_allclose(results.values, expected.values, rtol=1e-4)
 
 
+def _load_csv(name):
+    return pd.read_csv(os.path.join(os.path.dirname(__file__), 'data', name))
+
+
 def test_alternative_specific_coeffs(num_alts):
     template = np.array(
         [[0, 0, 0],
@@ -147,9 +149,10 @@ def test_alternative_specific_coeffs(num_alts):
          [0, 1, 0],
          [0, 0, 1]])
 
-    fish = df({'data': 'fish.csv'})
-    fish_choosers = choosers({'choosers': 'fish_choosers.csv'})
-    fish_chosen = chosen(fish, num_alts, {'column': 'mode'})
+    fish = _load_csv('fish.csv')
+    fish_choosers = _load_csv('fish_choosers.csv')
+    fish_chosen = fish['mode'].values.astype('int').reshape(
+        (int(len(fish) / num_alts), num_alts))
 
     # construct design matrix with columns repeated for 3 / 4 of alts
     num_choosers = len(fish['chid'].unique())

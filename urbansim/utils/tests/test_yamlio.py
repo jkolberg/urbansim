@@ -1,15 +1,12 @@
 import os
 import tempfile
-try:
-    from StringIO import StringIO
-except ImportError:
-    from io import StringIO
+from io import StringIO
 
 import numpy as np
 import pandas as pd
 import pytest
 import yaml
-from pandas.util import testing as pdt
+import pandas.testing as pdt
 from collections import OrderedDict
 
 from .. import yamlio

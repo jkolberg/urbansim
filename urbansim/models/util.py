@@ -2,13 +2,10 @@
 Utilities used within the ``urbansim.models`` package.
 
 """
-import collections
+import collections.abc
 import logging
 import numbers
-try:
-    from StringIO import StringIO
-except ImportError:
-    from io import StringIO
+from io import StringIO
 from tokenize import generate_tokens, NAME
 
 import numpy as np
@@ -81,6 +78,11 @@ def _filterize(name, value):
         comp = '<'
     else:
         comp = '=='
+
+    # Convert numpy scalars to native Python types so that repr()
+    # produces plain literals (e.g. 7.0) instead of np.float64(7.0)
+    if hasattr(value, 'item'):
+        value = value.item()
 
     result = '{} {} {!r}'.format(name, comp, value)
     logger.debug(
@@ -201,7 +203,7 @@ def str_model_expression(expr, add_constant=True):
 
     """
     if not isinstance(expr, str):
-        if isinstance(expr, collections.Mapping):
+        if isinstance(expr, collections.abc.Mapping):
             left_side = expr.get('left_side')
             right_side = str_model_expression(expr['right_side'], add_constant)
         else:

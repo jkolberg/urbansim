@@ -1,3 +1,15 @@
+v3.3
+====
+
+2026/03/14
+
+* Migrated setup.py to pyproject.toml (PEP 621)
+* Python 3.14 compatibility: removed ``from __future__`` imports, Python 2 compatibility code, ``itertools.izip``, ``StringIO`` try/except blocks
+* pandas 2.3 compatibility: replaced ``.iteritems()`` with ``.items()``, ``pd.np`` with ``numpy``, ``Series.append()`` with ``pd.concat()``, ``pandas.util.testing`` with ``pandas.testing``
+* numpy 2.x compatibility: removed ``numpy.core.umath_tests.inner1d`` import
+* Fixed ``collections.Mapping`` to ``collections.abc.Mapping``
+* Requires Python >= 3.10, pandas >= 2.3, orca >= 1.8
+
 v3.2
 ====
 

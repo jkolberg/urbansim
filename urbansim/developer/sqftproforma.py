@@ -1,5 +1,3 @@
-from __future__ import division
-
 import numpy as np
 import pandas as pd
 import logging
@@ -389,9 +387,9 @@ class SqFtProForma(object):
                 df['ave_cost_sqft'] = (df.cost / df.total_built_sqft) * c.profit_factor
 
                 if name == 'retail':
-                    df['ave_cost_sqft'][c.fars > c.max_retail_height] = np.nan
+                    df.loc[c.fars > c.max_retail_height, 'ave_cost_sqft'] = np.nan
                 if name == 'industrial':
-                    df['ave_cost_sqft'][c.fars > c.max_industrial_height] = np.nan
+                    df.loc[c.fars > c.max_industrial_height, 'ave_cost_sqft'] = np.nan
 
                 df_d[(name, parking_config)] = df
 

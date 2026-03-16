@@ -4,8 +4,6 @@ Number crunching code for multinomial logit.
 ``urbansim.models.lcm``.
 
 """
-from __future__ import print_function
-
 import logging
 
 import numpy as np
